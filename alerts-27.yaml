@@ -1,0 +1,19 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+    - name: lab6-27
+      rules:
+      - alert: AppDown
+        expr: kube_deployment_status_replicas_available{namespace="lab6-27",deployment="lab6-27"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "lab6-27 бірде-бір Pod дайын емес"
+      - alert: AppUnavailableReplicas
+        expr: kube_deployment_status_replicas_unavailable{namespace="lab6-27",deployment="lab6-27"} > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "lab6-27 дайын емес Pod бар"

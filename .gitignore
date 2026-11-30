@@ -1,0 +1,7 @@
+evidence/
+*.log
+.vagrant/
+*.local.yaml
+.env
+recovery-source/
+__pycache__/

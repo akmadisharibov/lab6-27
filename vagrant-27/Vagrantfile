@@ -1,0 +1,23 @@
+ENV["VAGRANT_DEFAULT_PROVIDER"] = "docker"
+Vagrant.configure("2") do |config|
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.define "db" do |db|
+    db.vm.provider "docker" do |d|
+      d.image = "postgres:16-alpine"
+      d.name = "db-27"
+      d.pull = false
+      d.env = {"POSTGRES_USER" => "appuser", "POSTGRES_PASSWORD" => ENV.fetch("LAB6_DB_PASSWORD"), "POSTGRES_DB" => "appdb"}
+      d.create_args = ["--network=devnet-27", "--label=codex.lab=lab6-27", "-v", "pgdata-27:/var/lib/postgresql/data"]
+    end
+  end
+  config.vm.define "web" do |web|
+    web.vm.provider "docker" do |d|
+      d.image = "lab5-27:1.0"
+      d.name = "web-27"
+      d.pull = false
+      d.ports = ["8727:5000"]
+      d.env = {"GREETING" => "Salem", "STUDENT" => "Sharibov", "VARIANT" => "27", "DB_HOST" => "db-27", "DB_NAME" => "appdb", "DB_USER" => "appuser", "DB_PASSWORD" => ENV.fetch("LAB6_DB_PASSWORD")}
+      d.create_args = ["--network=devnet-27", "--label=codex.lab=lab6-27"]
+    end
+  end
+end

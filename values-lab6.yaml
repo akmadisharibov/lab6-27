@@ -1,0 +1,7 @@
+replicaCount: 3
+service:
+  nodePort: 30080
+config:
+  greeting: Salem
+  student: Sharibov
+  variant: "27"
