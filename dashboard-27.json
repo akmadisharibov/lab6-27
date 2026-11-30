@@ -9,11 +9,11 @@
     "slug": "lab6-27",
     "url": "/d/lab6-27/lab6-27",
     "expires": "0001-01-01T00:00:00Z",
-    "created": "2026-11-30T15:35:06Z",
-    "updated": "2026-11-30T15:35:06Z",
+    "created": "2026-11-30T16:25:11Z",
+    "updated": "2026-11-30T16:34:13Z",
     "updatedBy": "admin",
     "createdBy": "admin",
-    "version": 1,
+    "version": 3,
     "hasAcl": false,
     "isFolder": false,
     "folderId": 0,
@@ -57,9 +57,16 @@
         "options": {},
         "targets": [
           {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "editorMode": "code",
             "expr": "kube_deployment_status_replicas_available{namespace=\"lab6-27\",deployment=\"lab6-27\"}",
+            "format": "time_series",
+            "instant": false,
             "legendFormat": "{{pod}}",
-            "queryType": "range",
+            "range": true,
             "refId": "A"
           }
         ],
@@ -85,9 +92,16 @@
         "options": {},
         "targets": [
           {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "editorMode": "code",
             "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"lab6-27\",container=\"web\"}[2m])) by (pod)",
+            "format": "time_series",
+            "instant": false,
             "legendFormat": "{{pod}}",
-            "queryType": "range",
+            "range": true,
             "refId": "A"
           }
         ],
@@ -115,9 +129,16 @@
         "options": {},
         "targets": [
           {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "editorMode": "code",
             "expr": "sum(container_memory_working_set_bytes{namespace=\"lab6-27\",container=\"web\"}) by (pod)",
+            "format": "time_series",
+            "instant": false,
             "legendFormat": "{{pod}}",
-            "queryType": "range",
+            "range": true,
             "refId": "A"
           }
         ],
@@ -147,6 +168,11 @@
         },
         "targets": [
           {
+            "datasource": {
+              "type": "loki",
+              "uid": "loki"
+            },
+            "editorMode": "code",
             "expr": "{namespace=\"lab6-27\",container=\"web\"}",
             "legendFormat": "{{pod}}",
             "queryType": "range",
@@ -165,6 +191,6 @@
     },
     "title": "Lab6-27",
     "uid": "lab6-27",
-    "version": 1
+    "version": 3
   }
 }
